@@ -89,5 +89,13 @@ nslookup fw01-ben = Forward lookup by hostname
 
 nslookup ben.local = Domain DNS server lookup
 
+## Toubleshooting
+There was really no troubleshooting for me in this lab. Stuff I could have done, though, was:
+* Check names after installations to make sure everything was right
+* Use any commands up top to see if there is a connection
+* Write down any names/passwords to remember things
+* Make sure to write down the steps I do as I go so I can backtrack easier
+
+
 ## Personal Reflection
 Seeing how DNS and Active Directory work together was nice to experience firsthand. The concept of domain vs local accounts was pretty confusing, but became clearer throughout the lab. Personally, the lab wasn't too hard and I had no problems at all. I just had to double-check what I was doing. The lab also showed the importance of proper planning and documentation. Getting the DNS configuration right was super important for everything else to work properly. I'm all ready for the next lab.
