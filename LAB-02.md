@@ -1,4 +1,4 @@
-# Ben Deyot/SYS255
+# Ben Deyot/SYS-255
 
 ## Summary
 Implementing Active Directory Domain Services on Windows Server 2019. This lab introduced me to DNS management and domain controller concepts. The server (ad01) now provides both DNS and Active Directory services for my 10.0.5.0/24 network.
