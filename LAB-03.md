@@ -1,217 +1,156 @@
+# Ben Deyot/SYS255
+
 ## Summary
-In this lab, I integrated a Rocky Linux system (dhcp01) into my existing Windows-based enterprise network. This introduced me to heterogeneous network environments where Windows and Linux systems coexist and work together. The lab covered Linux networking, user management, DNS integration, and remote administration via SSH.
-What I Built
+In this lab, I configured the Rocky Linux system (dhcp01) to integrate into my existing network. This reminded me of network environments where Windows and Linux systems coexist and work together. The lab covered Linux networking, user management, new commands, DNS integration, and remote administration using SSH.
 
-Rocky Linux Server (dhcp01): Linux system integrated into my 10.0.5.0/24 network
-Cross-Platform DNS Integration: Added Linux host records to Windows DNS server (ad01)
-SSH Remote Management: Configured secure shell access from Windows systems
-Linux User Administration: Created privileged users with sudo access
+## What was Done
 
-Key Learning Experiences
-Linux Networking Configuration
+* Rocky Linux Server (dhcp01): 10.0.5.0/24 network
+* DNS Integration: Added Linux to Windows DNS server (ad01)
+* SSH From Workstation: ssh ben@dhcp01-ben
+* Linux User Administration: sudo access
+
+## Key Learning Experiences
+### Linux Networking Configuration
 Configuring networking on Rocky Linux was different from Windows:
 
-nmtui Interface: Text-based network configuration tool that's more user-friendly than command-line editing
-Static IP Configuration: Set 10.0.5.3/24 with gateway 10.0.5.2 and DNS 10.0.5.5
-Search Domain: Configured [myname].local to enable short hostname resolution
-Hostname Setting: Used hostnamectl instead of GUI-based methods
+* nmtui Interface: Network configuration tool that's better than command-line editing
+* Static IP Configuration: Set 10.0.5.3/24 with gateway 10.0.5.2 and DNS 10.0.5.5
+* Search Domain: Configured [myname].local to enable short hostname resolution
+* Hostname Setting: Used hostnamectl instead of GUI-based methods
 
-User Management and Privileges
-Linux user administration introduced new concepts:
+### User Management and Privileges
 
-wheel Group: Linux equivalent of Windows Administrators group
-sudo vs su: Different privilege escalation methods
-User Creation: adduser command vs Windows GUI user management
-Group Management: Adding users to groups with usermod -aG
+* wheel Group: Linux = Windows Administrators group
+* sudo vs su: Different privilege escalation methods
+* User Creation: adduser command vs Windows GUI user management
+* Group Management: Adding users to groups with usermod -aG
 
-DNS Cross-Platform Integration
-Integrating Linux hosts into Windows DNS required:
+### DNS Cross-Platform Integration
 
-A Records: Forward lookup for dhcp01.[myname].local → 10.0.5.3
-PTR Records: Reverse lookup for 10.0.5.3 → dhcp01.[myname].local
-Testing Resolution: Verified both forward and reverse DNS from Windows clients
+* A Records: Forward lookup for dhcp01.ben.local → 10.0.5.3
+* PTR Records: Reverse lookup for 10.0.5.3 → dhcp01.ben.local
+* Testing Resolution: Verified both forward and reverse DNS by seeing they were there
 
-SSH Remote Management
-SSH provided secure remote access capabilities:
+### SSH Remote Management
 
-Built-in Windows SSH Client: No need for third-party tools like PuTTY
-Key-based vs Password Authentication: Used password auth for lab environment
-Remote Command Execution: Ability to manage Linux systems from Windows workstations
+* SSH allows management of a Linux account from Windows
 
-Major Troubleshooting Challenges
-Initial Login Issues
-Problem: Couldn't log in as root initially
-Solution: Used default champuser account and worked through privilege escalation
+### Major Troubleshooting Challenges
+
 Sudo Access Problems
-Problem: Created user "ben" wasn't in sudoers file despite being added to wheel group
+* Problem: Created user "ben" wasn't in the sudoers file despite being added to the wheel group
+
 Troubleshooting Steps:
 
-Checked group membership with groups ben
-Verified wheel group had sudo privileges
-Used visudo to add user directly to sudoers file
-Added line: ben ALL=(ALL) ALL
+* Double checked the group for ben
+* Re-did steps to add to the wheel
 
-Root Cause: Wheel group configuration may not have been properly set up on this Rocky Linux image
-Network Connectivity
-Problem: Initial network configuration didn't persist
-Solution: Used nmtui to properly configure network settings and activate connection
-Useful Commands Learned
-Network Configuration
-bash# Text-based network configuration
-nmtui
+* Problem: Couldn't edit network configuration on champuser
 
-# View network configuration
-ip addr show
-nmcli connection show
+Troubleshooting Steps:
 
-# Set hostname
-sudo hostnamectl set-hostname dhcp01-[myname]
+* Added champuser to root
+* Was then allowed to do it.
 
-# Test connectivity
-ping google.com
-ping ad01
-ping fw01
-User Management
-bash# Add new user
-sudo adduser [username]
+### Useful Commands Learned
+Network Configuration = nmtui
 
-# Set user password
-sudo passwd [username]
+View network configuration = ip addr show
 
-# Add user to wheel group
-sudo usermod -aG wheel [username]
+Set hostname = sudo hostnamectl set-hostname dhcp01-[myname], or just do it in the nmtui area
 
-# Check user groups
-groups [username]
-id [username]
+Add new user = sudo adduser [username]
 
-# Switch users
-su - [username]
-Privilege Escalation
-bash# Run single command as root
-sudo [command]
+Set user password = sudo passwd [username]
 
-# Become root interactively
-sudo -i
+Add user to wheel group = sudo usermod -aG wheel [username]
 
-# Check sudo permissions
-sudo -l
+Check user groups = groups [username]
 
-# Edit sudoers file
-sudo visudo
+Switch users = su - [username]
 
-# Check current user
-whoami
-File System Navigation
-bash# Show current directory
-pwd
+Run a single command as root = sudo [command]
 
-# List files (including hidden)
-ls -la
+Become root interactively = sudo -i
 
-# Change directories
-cd ~           # Home directory
-cd ..          # Parent directory
-cd /home       # Absolute path
+Check sudo permissions = sudo -l
 
-# Create directory
-mkdir sys255
+Edit sudoers file = sudo visudo
 
-# View manual pages
-man hier       # File system hierarchy
-man [command]  # Command manual
+Check current user = whoami
+
+### File System Navigation
+Show current directory = pwd
+
+List files (including hidden) = ls -la
+
+Change directories
+
+* cd ~ = Home directory
+* cd .. = Parent directory
+* cd /home = Absolute path
+
+Create directory = mkdir sys255
+
+View manual pages
+
+man hier = File system hierarchy
+man [command] = Command manual
+
 Package Management
-bash# Install software (Rocky Linux uses dnf)
-sudo dnf install tree
+Install software (Rocky Linux uses dnf) = sudo yum install tree
 
-# Update system
-sudo dnf update
+Update system = sudo dnf update
 
-# Search for packages
-dnf search [package]
-Command History and Security
-bash# View command history
-history
+### View command history
 
-# View first 10 commands
-history | head -10
+View first 10 commands = history | head -10
 
-# Clear current session history
-history -c
+Clear current session history = history -c
 
-# View bash history file
-cat ~/.bash_history
+View bash history file = cat ~/.bash_history
 
-# Clear bash history file
-> ~/.bash_history
-SSH and Remote Access
-bash# SSH from Windows to Linux
-ssh [username]@dhcp01
-ssh [username]@10.0.5.3
+### SSH and Remote Access
+SSH from Windows to Linux = ssh [username]@dhcp01, ssh [username]@10.0.5.3
 
-# Check SSH service status
-sudo systemctl status sshd
+Check SSH service status = sudo systemctl status sshd
 
-# Start SSH service if needed
-sudo systemctl start sshd
-Security Considerations
+Start SSH service if needed = sudo systemctl start sshd
+
+### Security Considerations
+
 .bash_history Security Implications
+
 Advantages:
 
-Audit Trail: Provides record of user activities for troubleshooting
-Command Recall: Helps users remember complex command sequences
-Forensic Analysis: Useful for incident response and investigation
+* Audit Trail: Provides a record of user activities for troubleshooting
+* Command Recall: Helps people remember complex command sequences
+* Forensic Analysis: Useful for incident response and investigation
 
 Disadvantages:
 
-Sensitive Data Exposure: May contain passwords, API keys, or configuration details
-Privilege Escalation Info: Could reveal system weaknesses to unauthorized users
-Compliance Issues: Uncontrolled logging might violate data retention policies
+* Sensitive Data Exposure: May contain passwords, API keys, or configuration details
+* Privilege Escalation Info: Could reveal system weaknesses to unauthorized users
+* Compliance Issues: Uncontrolled logging might violate data retention policies
 
-Mitigation Strategies:
-bash# Clear history when handling sensitive data
-history -c
 
-# Prevent command from being logged (space prefix)
- sensitive-command
-
-# Configure HISTIGNORE to exclude certain patterns
-export HISTIGNORE="*password*:*secret*"
-Cross-Platform Security
-
-Different Authentication Models: Windows domain auth vs Linux local/LDAP
-Network Trust Relationships: Linux systems trusting Windows DNS
-SSH Key Management: Consider key-based auth for production environments
-
-DNS Integration Details
-Windows DNS Configuration (ad01)
-powershell# Add A record
-Add-DnsServerResourceRecordA -ZoneName "[myname].local" -Name "dhcp01" -IPv4Address "10.0.5.3"
-
-# Add PTR record
-Add-DnsServerResourceRecordPtr -ZoneName "5.0.10.in-addr.arpa" -Name "3" -PtrDomainName "dhcp01.[myname].local"
-
-# Verify records
-Get-DnsServerResourceRecord -ZoneName "[myname].local"
-Testing DNS Resolution
-bash# From Linux systems
-nslookup dhcp01.[myname].local
-nslookup 10.0.5.3
-
-# From Windows systems
-ping dhcp01
-nslookup dhcp01
-Network Architecture After Lab 03
+### Network Architecture After Lab 03
 Internet
+
    ↕
+
 fw01 (10.0.5.2) ← Gateway/Firewall
+
    ↕
+
 ┌─ ad01 (10.0.5.5) ← Windows DC/DNS
+
 ├─ wks01 (domain-joined) ← Windows Client
+
 └─ dhcp01 (10.0.5.3) ← Rocky Linux Server
 
-Personal Reflection
-This lab highlighted the reality of modern enterprise environments where multiple operating systems must coexist. The integration challenges between Windows and Linux systems were eye-opening - simple tasks like name resolution require careful coordination between different platforms.
-The troubleshooting process with sudo privileges taught me the importance of understanding different privilege models. Windows has domain vs local administrators, while Linux has root, sudo, and group-based permissions. Both achieve similar goals but through different mechanisms.
-SSH as a remote management tool is incredibly powerful compared to RDP or local console access. The ability to manage Linux systems remotely from Windows workstations demonstrates how heterogeneous environments can be efficiently administered.
-The security implications of command history were particularly interesting - it's a double-edged sword that provides valuable audit capabilities while potentially exposing sensitive information. This reinforces the importance of proper operational security practices in system administration.
+## Personal Reflection
+This lab was pretty straightforward. I ran into a couple of problems, but through simple troubleshooting, I solved them pretty fast. I would say the only problem with this lab in general was just double-checking commands, as I'm not the best typer (Grammarly saves me). 
+
+I've worked with Linux from time to time at an internship, but this was a good reminder on how it works and how easily it can be to screw something up. This wasn't a bad lab, and I should be all good to move forward
