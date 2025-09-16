@@ -15,5 +15,17 @@
 * PTR - Pointer Record used to resolve an IPv4 address to a name (The only Reverse Lookup Zone) 
 * MX - Mail Exchange used to identify the email servers for a domain
 * SRV - Service locator used to locate services such as SIP servers, Conference Servers, or other services
-
+# DHCP (Dynamic Host Configuration Protocol)
+## What is it?
+* It automatically assigns computers' IP Addresses and configurations 
+* The PC will broadcast a request for a configuration of some sort, and DHCP will offer where to look, and the computer will accept
+* You gain access to an IP, and then there is a line waiting for that IP. It gets taken away when needed
+## Keywords
+### Scope
+* Range of IPs a DHCP server can lease out
+### Lease
+* Temp assignment of IP for DHCP client, managed by the DHCP server
+* T1 = 50% of lease ; T2 = 87.5% of lease
+### BOOTP
+* Older protocol that DHCP replaces with extra features
 
