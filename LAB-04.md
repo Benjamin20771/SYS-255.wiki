@@ -1,12 +1,12 @@
 # Ben Deyot/SYS255
 ## Summary
-In this lab, I explored three advanced DHCP concepts beyond the basic DORA (Discover, Offer, Request, Acknowledge) process that we covered in the main lab. I used Wireshark to capture and analyze different types of DHCP traffic including lease renewals, NACK messages, and advanced configuration options. This helped me understand how DHCP works in real-world scenarios and gave me practical troubleshooting skills.
+I explored three advanced DHCP concepts beyond the basic DORA (Discover, Offer, Request, Acknowledge) process that we covered in class. I used Wireshark to capture and analyze different types of DHCP traffic. This helped me understand how DHCP works with the VMs and gave me good command practice.
 
 ## What was Done
 
 * DHCP Lease Renewal Analysis: Captured unicast renewal traffic between WKS01 and dhcp01
-* DHCP NACK Message Testing: Modified DHCP scope to trigger negative acknowledgment responses
-* Advanced DHCP Options: Added NTP servers and domain search options to DHCP configuration
+* DHCP NACK Message Testing: Modified the DHCP scope to trigger negative acknowledgment responses
+* Advanced DHCP Options: Added NTP servers and domain search options to the DHCP configuration
 * Wireshark Traffic Analysis: Used filters to isolate and examine DHCP packet contents
 * Network Troubleshooting: Practiced identifying DHCP issues through log analysis
 
@@ -15,16 +15,16 @@ In this lab, I explored three advanced DHCP concepts beyond the basic DORA (Disc
 Understanding how clients automatically renew their IP addresses was really interesting:
 
 * T1 Timer: Client tries to renew at 50% of lease time using unicast to the original server
-* T2 Timer: If T1 fails, client broadcasts renewal request at 87.5% of lease time
-* Unicast vs Broadcast: Renewal traffic is unicast because client already knows the server IP
+* T2 Timer: If T1 fails, the client broadcasts a renewal request at 87.5% of the lease time
+* Unicast vs Broadcast: Renewal traffic is unicast because the client already knows the server IP
 * Wireshark Analysis: Could see Option 51 (lease time) and Option 54 (server identifier) in the packets
 
 ### DHCP NACK Message Handling
-Learning about DHCP rejection messages showed me how the protocol handles errors:
+Learning about DHCP rejection messages shows how the protocol handles errors:
 
 * Triggering NACK: Changed the DHCP IP range while a client had an active lease
 * Message Type 6: DHCP NACK forces the client to start over with a fresh DISCOVER
-* Recovery Process: Client automatically begins new DORA sequence after getting NACK
+* Recovery Process: Client automatically begins a new DORA sequence after getting NACK
 * Troubleshooting Value: NACK messages help identify configuration problems and IP conflicts
 
 ### Advanced DHCP Options Configuration
@@ -111,6 +111,4 @@ fw01 (10.0.5.2) ← Gateway/Firewall
 └─ dhcp01 (10.0.5.3) ← Rocky Linux DHCP Server
 
 ## Personal Reflection
-This lab was more challenging than the basic DHCP setup because it required understanding the deeper workings of the protocol. The Wireshark analysis was particularly valuable - being able to see the actual packets helped me understand what's really happening on the network.
-I had some trouble initially with generating the NACK messages, but once I figured out how to modify the DHCP scope properly, it made sense. The advanced options configuration was straightforward once I understood the syntax.
-The most useful skill I gained was learning to use Wireshark effectively for network troubleshooting. This is definitely something I'll use in real-world scenarios. Understanding DHCP beyond just the basic four-message exchange gives me a much better foundation for network administration.
+This lab was more challenging than the basic DHCP setup because it required understanding the deeper workings of the protocol. The Wireshark analysis was particularly valuable, as being able to see the actual packets helped me understand what's really happening on the network. The advanced options configuration was straightforward once I understood the syntax. The most useful skill I gained was learning to use Wireshark effectively for network troubleshooting. This is definitely something I'll use in this class. 
