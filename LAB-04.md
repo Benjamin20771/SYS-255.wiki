@@ -110,5 +110,67 @@ fw01 (10.0.5.2) ← Gateway/Firewall
 
 └─ dhcp01 (10.0.5.3) ← Rocky Linux DHCP Server
 
+## Three Advanced DHCP Topics with Wireshark Analysis
+### Topic 1: DHCP Lease Renewal Process
+How to Generate Traffic:
+
+* Wait for automatic renewal at 50% of lease time OR use ipconfig /renew
+* Start Wireshark capture on WKS01 Ethernet adapter
+* Apply filter: dhcp or udp.port == 67 or udp.port == 68
+
+What I Observed in Wireshark:
+
+* DHCP Request (Renewal): Unicast from client's current IP to DHCP server (not broadcast like initial discovery)
+* DHCP ACK (Renewal Response): Server confirms lease extension with new lease time
+* Key Packet Details: Option 53 (Message Type = 3 for Request), Option 51 (Lease Time), Option 54 (Server Identifier)
+
+Learned: Understanding that renewals use unicast communication since the client already knows the server's IP address.
+
+### Topic 2: DHCP NACK (Negative Acknowledgment) Messages
+How to Generate Traffic:
+
+* Modified DHCP scope in /etc/dhcp/dhcpd.conf (changed IP range from 10.0.5.101-125 to 10.0.5.150-175)
+* Restarted DHCP service: sudo systemctl restart dhcpd
+* On WKS01, attempted lease renewal: ipconfig /renew
+* Captured traffic showing server rejection
+
+What I Observed in Wireshark:
+
+* DHCP Request: Client tries to renew IP outside the new scope
+* DHCP NACK: Server responds with Message Type 6 (NACK) rejecting the request
+* DHCP Discover: Client automatically starts a fresh DORA process after rejection
+* Complete New DORA: Discover → Offer → Request → ACK sequence with new IP in a valid range
+
+Learned: NACK messages force clients to restart the entire DHCP process, which is useful for troubleshooting configuration conflicts.
+
+### Topic 3: Advanced DHCP Options and Vendor-Specific Information
+How to Generate Traffic:
+
+* Added advanced options to DHCP configuration:
+
+* sudo vi /etc/dhcp/dhcpd.conf
+* Added: option ntp-servers 10.0.5.2;
+* Added: option domain-search "ben.local", "lab.local";
+* (reverted after test)
+* Restarted the DHCP service
+* Released and renewed client lease: ipconfig /release then ipconfig /renew
+
+What I Observed in Wireshark:
+
+* DHCP Offer Packet: Contains multiple options beyond basic IP/gateway/DNS
+
+* Option 1: Subnet Mask
+* Option 3: Router (Gateway)
+* Option 6: DNS Servers
+* Option 15: Domain Name
+* Option 42: NTP Servers (newly added)
+* Option 119: Domain Search List (newly added)
+
+
+* Parameter Request List: Option 55 shows what client specifically requested
+* Client Identifier: Option 61 contains client's MAC address
+
+Learned: DHCP can provide extensive network configuration beyond basic connectivity, enabling centralized management of services like time synchronization and DNS search domains.
+
 ## Personal Reflection
 This lab was more challenging than the basic DHCP setup because it required understanding the deeper workings of the protocol. The Wireshark analysis was particularly valuable, as being able to see the actual packets helped me understand what's really happening on the network. The advanced options configuration was straightforward once I understood the syntax. The most useful skill I gained was learning to use Wireshark effectively for network troubleshooting. This is definitely something I'll use in this class. 
