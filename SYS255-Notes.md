@@ -39,6 +39,9 @@
 ### GPOs are applied with:
 * computer settings before the logon screen
 * User settings after the user logs on
+## Group Policy Utilities 
+* gpedit: edits group policy on a local machine
+* gpresult /r: displays applied group policy objects
 
 
 
