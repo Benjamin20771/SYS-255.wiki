@@ -34,6 +34,11 @@
 ## Forest Analogy
 * A forest is a domain, but there can be more domains in one forest (One forest has two different trees)
 * Branches are the OUs
+## Group Policies
+* GPOs are assigned to OUIs that contain users or computers in them
+### GPOs are applied with:
+* computer settings before the logon screen
+* User settings after the user logs on
 
 
 
