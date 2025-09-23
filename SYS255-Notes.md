@@ -28,4 +28,12 @@
 * T1 = 50% of lease ; T2 = 87.5% of lease
 ### BOOTP
 * Older protocol that DHCP replaces with extra features
+# AD DS
+## Active Directory
+* Domain --> OU (Orginizational Unit) --> Sub OU --> Folder --> Objects
+## Forest Analogy
+* A forest is a domain, but there can be more domains in one forest (One forest has two different trees)
+* Branches are the OUs
+
+
 
