@@ -42,6 +42,15 @@
 ## Group Policy Utilities 
 * gpedit: edits group policy on a local machine
 * gpresult /r: displays applied group policy objects
+# Windows Server Core
+* Smaller footprint
+  * Fewer Resources needed (512MB RAM will work)
+  * Less code = less vulnerablility
+* No More GUI
+* UNC -> Universal Naming Convention 
+
+
+
 
 
 
