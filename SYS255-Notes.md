@@ -55,7 +55,7 @@
     * Runs on port 80 (TCP)
 ## REALMD
 * It allows us to leverage the centralized authentication of AD for our Linux systems 
-    * You can now have a Single Point of Administration over all accounts for the entire AD Domain
+    * You can now have a Single Point of Administration over all accounts for the entire AD Domain 
 
 
 
