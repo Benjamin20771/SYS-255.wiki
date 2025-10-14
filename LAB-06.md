@@ -106,7 +106,7 @@ Problem: Initial netsh firewall commands returned "No rules match the specified 
 * Always test connectivity after firewall changes
 * Don't misspell stuff
 
-### Challenge 3: Group Policy Not Applying Initially
+### Challenge 2: Group Policy Not Applying Initially
 Problem: After creating the GPO, the S: drive wasn't appearing for Alice on the first attempt.
 ### Troubleshooting Steps:
 
