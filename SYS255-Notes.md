@@ -48,6 +48,15 @@
   * Less code = less vulnerablility
 * No More GUI
 * UNC -> Universal Naming Convention 
+## Apache 
+* A large open source umbrella project of which the HTTP Server (httpd) is just a single but large component (It's free!)
+    * Runs on Linux, but can be coerced to run on Windows 
+    * Web Default Root Directory: /var/www/html
+    * Runs on port 80 (TCP)
+## REALMD
+* It allows us to leverage the centralized authentication of AD for our Linux systems 
+    * You can now have a Single Point of Administration over all accounts for the entire AD Domain
+
 
 
 
