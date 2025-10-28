@@ -56,6 +56,24 @@
 ## REALMD
 * It allows us to leverage the centralized authentication of AD for our Linux systems 
     * You can now have a Single Point of Administration over all accounts for the entire AD Domain 
+# Powershell
+* Windows Management Shell --> think BASH, but for Windows 
+* .ps1 - the file extension for a PS script
+* .psm1 - the file extension for a PS module
+* PowerShell embraces object-oriented concepts
+
+* PowerShell is not the Command Prompt
+
+## PowerShell Tips
+* verb - noun
+* Update-Help
+* Get-Help | more
+* Get-Command (List every cmdlet)
+    * - Name <Some keywords for what you want>
+
+
+
+
 
 
 
